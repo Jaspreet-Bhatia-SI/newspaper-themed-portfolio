@@ -44,7 +44,7 @@ export const PROJECTS: Project[] = [
     architecture: [
       "FastAPI backend orchestrating Groq LLM inference and real-time RAG retrieval",
       "React web interface with interactive roadmap graphs and media streaming",
-      "Companion Terminal CLI (curator-jbsi-cli) for fast developer workflows",
+      "Companion Terminal CLI (curator-cli) for fast developer workflows",
     ],
     highlights: [
       "Dual-platform suite: Web and Terminal CLI",
@@ -146,7 +146,7 @@ export const PROJECTS: Project[] = [
       "Automatic tier discounts & binding rules",
       "Dual Web + CLI distribution",
     ],
-    repoUrl: "https://github.com/Jaspreet-Bhatia-SI/jbsi-prints-web",
+    repoUrl: "https://github.com/Jaspreet-Bhatia-SI/prints-web",
   },
   {
     id: "ml-algorithm-universe",
@@ -226,7 +226,7 @@ export const AGENT_SKILLS = [
       "Ingests multi-page PDFs via pypdf, builds ChromaDB vector embeddings with Hugging Face all-MiniLM-L6-v2, and answers grounded questions via Groq or local Ollama.",
   },
   {
-    name: "Curator JBSI CLI (curator-jbsi-cli)",
+    name: "Curator JBSI CLI (curator-cli)",
     summary:
       "Terminal-first AI roadmap & media pipeline with Groq LLM reasoning and FFmpeg integration.",
   },
