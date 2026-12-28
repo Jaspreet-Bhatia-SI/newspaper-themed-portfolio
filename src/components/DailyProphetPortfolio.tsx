@@ -363,6 +363,10 @@ function ProjectEditorialSection({
 export default function DailyProphetPortfolio() {
   const [activeId, setActiveId] = useState("edition-01");
   const [introDone, setIntroDone] = useState(false);
+  const [selectedCert, setSelectedCert] = useState<{
+    title: string;
+    image: string;
+  } | null>(null);
   const [copied, setCopied] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [originRect, setOriginRect] = useState<{
@@ -945,11 +949,34 @@ export default function DailyProphetPortfolio() {
                   Certificates &amp; Accreditations
                 </h3>
                 <ul className="mt-3 space-y-3 text-[16px] leading-[1.55] text-[#1a1612]">
-                  {CERTIFICATES.map((cert) => (
-                    <li key={cert} className="news-rule-b pb-2.5 last:border-b-0">
-                      {cert}
-                    </li>
-                  ))}
+                  {CERTIFICATES.map((cert) => {
+                    const lower = cert.toLowerCase();
+                    const certImage = lower.includes("cloud")
+                      ? "/certificates/cloud-computing.jpg"
+                      : lower.includes("ai, machine learning")
+                        ? "/certificates/python-ai-ml-data-science.jpg"
+                        : null;
+                    return (
+                      <li key={cert} className="news-rule-b pb-2.5 last:border-b-0">
+                        {certImage ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSelectedCert({ title: cert, image: certImage })
+                            }
+                            className="group flex w-full cursor-pointer items-start justify-between gap-2 text-left hover:opacity-75"
+                          >
+                            <span className="underline decoration-[#1a1612]/40 underline-offset-4 group-hover:decoration-[#1a1612]">
+                              {cert}
+                            </span>
+                            <ArrowUpRight className="mt-1 h-4 w-4 shrink-0" />
+                          </button>
+                        ) : (
+                          cert
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
               <p className="news-rule-t mt-4 pt-2 text-xs italic text-[#1a1612]/75">
@@ -1302,6 +1329,48 @@ export default function DailyProphetPortfolio() {
         originRect={originRect}
         onClose={() => setSelectedProject(null)}
       />
+
+      {selectedCert && (
+        <div
+          className="fixed inset-0 z-[140] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedCert(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCert.title}
+        >
+          <div
+            className="newsprint-canvas relative w-full max-w-3xl border-2 border-[#1a1612] p-4 shadow-2xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="news-rule-b mb-3 flex items-center justify-between gap-3 pb-2">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#1a1612]/70">
+                  O7 Services IT Company &bull; Verified Certificate
+                </p>
+                <h4
+                  className="text-base font-bold uppercase text-[#1a1612] sm:text-lg"
+                  style={{ fontFamily: "var(--font-editorial-display), Georgia, serif" }}
+                >
+                  {selectedCert.title}
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCert(null)}
+                className="cursor-pointer border border-[#1a1612] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1a1612] hover:bg-[#1a1612] hover:text-[#efe6d5]"
+              >
+                Close &times;
+              </button>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={selectedCert.image}
+              alt={selectedCert.title}
+              className="max-h-[75vh] w-full border border-[#1a1612]/30 object-contain bg-white"
+            />
+          </div>
+        </div>
+      )}
 
       {/* BOTTOM NAVIGATION BAR */}
       <nav
