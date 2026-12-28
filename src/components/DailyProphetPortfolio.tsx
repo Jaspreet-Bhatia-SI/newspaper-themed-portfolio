@@ -29,7 +29,7 @@ const EDITIONS = [
   { id: "edition-03", label: "03 Curator AI" },
   { id: "edition-04", label: "04 Foodzie" },
   { id: "edition-05", label: "05 PDF RAG" },
-  { id: "edition-06", label: "06 Compressor" },
+  { id: "edition-06", label: "06 Compressor & Converter" },
   { id: "edition-07", label: "07 JBSI Prints" },
   { id: "edition-08", label: "08 ML Universe" },
   { id: "edition-09", label: "09 Skills" },
@@ -622,12 +622,12 @@ export default function DailyProphetPortfolio() {
                     <strong>
                       &bull;{" "}
                       <a
-                        href="https://github.com/Jaspreet-Bhatia-SI/compressor"
+                        href="https://github.com/Jaspreet-Bhatia-SI/file-compressor-and-format-converter"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline decoration-[#1a1612]/40 underline-offset-2 hover:opacity-65"
                       >
-                        FILE COMPRESSOR
+                        FILE COMPRESSOR &amp; FORMAT CONVERTER
                       </a>
                       :
                     </strong>{" "}

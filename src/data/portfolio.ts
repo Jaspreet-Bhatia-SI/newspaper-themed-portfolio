@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "jbsi-compressor",
-    title: "JBSI File Compressor",
+    title: "File Compressor and Format Converter",
     tagline: "Multi-codec compression & format converter (CLI + Web Studio)",
     category: "CLI & Tools",
     status: "Completed",
@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
       "100% client-side processing in the Web Studio version",
       "Smart quality-vs-size targeting",
     ],
-    repoUrl: "https://github.com/Jaspreet-Bhatia-SI/compressor",
+    repoUrl: "https://github.com/Jaspreet-Bhatia-SI/file-compressor-and-format-converter",
   },
   {
     id: "chat-with-pdf",
