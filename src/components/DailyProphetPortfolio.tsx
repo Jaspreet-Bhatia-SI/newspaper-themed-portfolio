@@ -130,7 +130,7 @@ function EditorialMasthead({
                     onClick={() => setProjectsOpen(false)}
                     aria-hidden="true"
                   />
-                  <div className="absolute left-1/2 top-full z-50 mt-1.5 min-w-[210px] -translate-x-1/2 border border-[#1a1612]/40 bg-[#efe6d5] py-1 shadow-md">
+                  <div className="absolute left-1/2 top-full z-50 mt-1.5 w-max max-w-[90vw] min-w-[200px] -translate-x-1/2 border border-[#1a1612]/40 bg-[#efe6d5] py-1 shadow-md">
                     {PROJECT_NAV_ITEMS.map((item) => (
                       <button
                         key={item.id}
@@ -1318,7 +1318,7 @@ export default function DailyProphetPortfolio() {
       )}
       <div className="newsprint-grain pointer-events-none fixed inset-0 z-0" />
 
-      <main className="relative z-10 w-full pb-12">
+      <main className="relative z-10 w-full overflow-x-hidden pb-14">
         {EDITIONS.map((ed, idx) => (
           <React.Fragment key={ed.id}>{renderEdition(idx)}</React.Fragment>
         ))}

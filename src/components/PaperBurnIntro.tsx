@@ -171,25 +171,49 @@ export default function PaperBurnIntro({
       paperCtx.textBaseline = "bottom";
       paperCtx.fillText("THE DAILY PROPHET • SPECIAL EDITION", padX, topY - 8);
 
-      const heroSize = Math.max(44, Math.min(110, w * 0.082));
+      const maxTextW = Math.max(200, w - padX * 2);
+      const wrapLines = (text: string) => {
+        const words = text.split(" ");
+        const lines: string[] = [];
+        let cur = "";
+        for (const word of words) {
+          const test = cur ? `${cur} ${word}` : word;
+          if (paperCtx.measureText(test).width > maxTextW && cur) {
+            lines.push(cur);
+            cur = word;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      };
+
+      const heroSize = Math.max(30, Math.min(110, w * 0.082));
       paperCtx.font = `italic 400 ${heroSize}px Georgia, serif`;
       paperCtx.textBaseline = "top";
-      if (isTransition && editionLabel) {
-        paperCtx.fillText("Turning to:", padX, h * 0.28);
-        paperCtx.fillText(editionLabel, padX, h * 0.28 + heroSize * 1.02);
-      } else {
-        paperCtx.fillText("The Search Ends Here.", padX, h * 0.32);
+      let nextY = h * 0.28;
+      const headlineLines =
+        isTransition && editionLabel
+          ? [...wrapLines("Turning to:"), ...wrapLines(editionLabel)]
+          : wrapLines("The Search Ends Here.");
+
+      for (const line of headlineLines) {
+        paperCtx.fillText(line, padX, nextY);
+        nextY += heroSize * 1.1;
       }
 
-      paperCtx.font = `400 ${Math.max(16, w * 0.016)}px Georgia, serif`;
+      const subSize = Math.max(15, Math.min(24, w * 0.018));
+      paperCtx.font = `400 ${subSize}px Georgia, serif`;
       paperCtx.fillStyle = "#3a2e22";
-      paperCtx.fillText(
-        isTransition
-          ? "Igniting the next broadsheet edition..."
-          : "Scroll to reveal Most Wanted: Full Stack AI Engineer…",
-        padX,
-        isTransition ? h * 0.28 + heroSize * 2.3 : h * 0.32 + heroSize * 1.35
-      );
+      const subText = isTransition
+        ? "Igniting the next broadsheet edition..."
+        : "Scroll to reveal Most Wanted: Full Stack AI Engineer…";
+      let subY = nextY + heroSize * 0.28;
+      for (const line of wrapLines(subText)) {
+        paperCtx.fillText(line, padX, subY);
+        subY += subSize * 1.4;
+      }
 
       paperCtx.restore();
     }
