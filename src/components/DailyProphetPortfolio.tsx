@@ -684,7 +684,7 @@ export default function DailyProphetPortfolio() {
                       rel="noopener noreferrer"
                       className="underline decoration-[#1a1612]/45 underline-offset-2 hover:opacity-65"
                     >
-                      @jass_bhatia.si
+                      @jaspreet.bhatia.si
                     </a>
                   </li>
                 </ul>
@@ -1247,7 +1247,7 @@ export default function DailyProphetPortfolio() {
                   {[
                     { label: "GitHub (Jaspreet-Bhatia-SI)", url: PROFILE.github },
                     { label: "LinkedIn (jaspreet-bhatia-si)", url: PROFILE.linkedin },
-                    { label: "Instagram (@jass_bhatia.si)", url: PROFILE.instagram },
+                    { label: "Instagram (@jaspreet.bhatia.si)", url: PROFILE.instagram },
                     { label: "Foodzie Live (foodzie.store)", url: "https://foodzie.store" },
                     {
                       label: "Curator AI Live (curator-ai-jbsi.vercel.app)",

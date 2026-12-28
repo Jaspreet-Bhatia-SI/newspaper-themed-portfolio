@@ -24,7 +24,7 @@ export const PROFILE = {
   email: "bhatiajaspreet161@gmail.com",
   github: "https://github.com/Jaspreet-Bhatia-SI",
   linkedin: "https://linkedin.com/in/jaspreet-bhatia-si",
-  instagram: "https://instagram.com/jass_bhatia.si",
+  instagram: "https://instagram.com/jaspreet.bhatia.si",
   bio: "I build autonomous AI agents, scalable full-stack web platforms, and high-utility developer tools. Focused on turning complex ML pipelines and cloud infrastructure into fast, reliable products.",
 };
 
