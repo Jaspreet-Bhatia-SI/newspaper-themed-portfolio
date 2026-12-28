@@ -33,9 +33,10 @@ const baskerville = Libre_Baskerville({
 });
 
 export const metadata: Metadata = {
-  title: "Jaspreet Bhatia (JBSI) — Full-Stack AI Developer & Cloud Engineer",
+  metadataBase: new URL("https://jbsi-news-portfolio.vercel.app"),
+  title: "Jaspreet Bhatia (JBSI) — The Daily Prophet Portfolio",
   description:
-    "Portfolio of Jaspreet Bhatia (JBSI) — Building autonomous AI agents, scalable full-stack platforms like Foodzie & Curator AI, and developer CLI tools.",
+    "Vintage broadsheet portfolio of Jaspreet Bhatia — Full-Stack AI Developer & Cloud Engineer building Curator AI, Foodzie.store & PDF RAG Agents.",
   keywords: [
     "Jaspreet Bhatia",
     "JBSI",
@@ -46,10 +47,27 @@ export const metadata: Metadata = {
     "Next.js Portfolio",
   ],
   openGraph: {
-    title: "Jaspreet Bhatia (JBSI) — Full-Stack AI Developer & Cloud Engineer",
+    title: "Jaspreet Bhatia — Most Wanted: Full Stack AI Engineer",
     description:
-      "Autonomous AI agents, full-stack platforms, and cloud infrastructure engineered by Jaspreet Bhatia.",
+      "The Daily Prophet Portfolio Edition • Autonomous AI agents, Foodzie.store, Curator AI & Cloud infrastructure.",
+    url: "https://jbsi-news-portfolio.vercel.app",
+    siteName: "Jaspreet Bhatia Portfolio",
     type: "website",
+    images: [
+      {
+        url: "/og-preview.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Jaspreet Bhatia — The Daily Prophet Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jaspreet Bhatia — Most Wanted: Full Stack AI Engineer",
+    description:
+      "The Daily Prophet Portfolio Edition • Autonomous AI agents, Foodzie.store, Curator AI & Cloud infrastructure.",
+    images: ["/og-preview.jpg"],
   },
 };
 
