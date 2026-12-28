@@ -215,7 +215,7 @@ export const SKILL_GROUPS = [
   },
   {
     title: "Languages",
-    items: ["Python", "JavaScript", "C", "C++", "TypeScript", "Next.js", "SQL", "PHP", "HTML", "CSS", "Java", "Bash"],
+    items: ["Python", "JavaScript", "C", "C++", "TypeScript", "Next.js", "SQL", "PHP", "HTML", "CSS", "Bash", "Java"],
   },
 ];
 
