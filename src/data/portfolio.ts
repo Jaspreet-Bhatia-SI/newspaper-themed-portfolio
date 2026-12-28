@@ -240,5 +240,4 @@ export const AGENT_SKILLS = [
 export const CERTIFICATES = [
   "Certificate in AI, Machine Learning & Generative AI — O7 Services IT Company (Dec 2025 – May 2026)",
   "Certificate in Cloud Computing & Linux Server Deployment — O7 Services IT Company (2026)",
-  "Full-Stack AI & RAG Systems Portfolio — Verified Open-Source Repositories",
 ];
